@@ -1,1 +1,1 @@
-[Home](https://github.com/MSG134/badge_database/wiki)
+[Capability Badge Database Home](https://github.com/MSG134/badge_database/wiki)
