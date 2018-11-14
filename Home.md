@@ -3,3 +3,5 @@ The Capability Badge Database is a tool to document interoperability requirement
 
 ## More Information
 [Target Platform](https://github.com/MSG134/badge_database/wiki/Capability-Badge-Database-Platform)
+
+[Deployment](https://github.com/MSG134/badge_database/wiki/Deployment)
