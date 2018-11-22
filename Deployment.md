@@ -13,3 +13,10 @@ To make your installation secure you should create a MySQL user with permission 
 
 If you are not running the MySQL server on the same machine as the web server you will also need to change the value of the $hostname_badgesdbcon variable to match the location of the database server.
 
+## Special directories
+Three direcctories require special permissions: atcs_files, badge_graphics, and backup.  These directories are written to by the scripts.  The purposes of them are:
+* **atcs_files** holds the documents that actually explain what the test is meant to accomplish and how.  These could be large so they are not stored directly in the database.
+* **badge_graphics** holds the graphics associated with dabase recrods.  These are not stored in the database for exactly the same reason as above.
+* **backup** when an editor does a database backup the files are written here for retrieval.
+
+You must setup your file permissions on these directories so that the PHP scripts can write to them.  How you do that will vary from system-to-system.  Consult your web server and OS documentation.
