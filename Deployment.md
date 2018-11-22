@@ -19,4 +19,4 @@ Three direcctories require special permissions: atcs_files, badge_graphics, and 
 * **badge_graphics** holds the graphics associated with dabase recrods.  These are not stored in the database for exactly the same reason as above.
 * **backup** when an editor does a database backup the files are written here for retrieval.
 
-You must setup your file permissions on these directories so that the PHP scripts can write to them.  How you do that will vary from system-to-system.  Consult your web server and OS documentation.
+You must setup your file permissions on these directories so that the PHP scripts can both read and write to them.  How you do that will vary from system-to-system.  Consult your web server and OS documentation.
