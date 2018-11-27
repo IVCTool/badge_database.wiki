@@ -20,3 +20,5 @@ Three direcctories require special permissions: atcs_files, badge_graphics, and 
 * **backup** when an editor does a database backup the files are written here for retrieval.
 
 You must setup your file permissions on these directories so that the PHP scripts can both read and write to them.  How you do that will vary from system-to-system.  Consult your web server and OS documentation.
+
+You can change the names of these directories, but if you do it is important to update the globals.php script.  This script is included by various scripts and defines the location of these directories.
