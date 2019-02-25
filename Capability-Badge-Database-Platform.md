@@ -5,7 +5,7 @@ The system was designed to run on a simple LAMP stack (Linux, Apache, MySQL, PHP
 The version of Linux and Apache Web Server are not important, as long as they can run with the required versions of PHP and MySQL.
 
 The current code is written for:
-PHP Version     5.6.12
+PHP Version     7.0.0
 MySQL Version   5.5.44
 
-The code may work on other versions, but those configurations are unsupported.
+The code may work on other versions, but those configurations are unsupported.  The database calls use the mysqli API and will not work on older versions of PHP that do not include this API.
