@@ -2,6 +2,8 @@
 
 All functions related to creating badges and editing their properties are found in the administrator's interface.  This interface is accessed from the admin menu in the WordPress site from menu called "BadgeDB Plugin".  An interface to edit each table in the database is attached as a sub-menu.
 
+_**This document does not try to lay out every detail, and it assumes you are already familiar with the interface and can use it to modify the database tables.**_
+
 ## How the menu works
 
 As for the public interface, the admin menu is added to WordPress with hooks.  The main plugin class defined in:
