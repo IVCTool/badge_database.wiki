@@ -12,9 +12,9 @@ sets up the hook for the top level of the menu in the function:
 
 `private function define_admin_hooks()`
 
-Only the top level of the menu is defined here because of the way the boilerplate code is structured, and the way WordPress functions.  In order to add a sub menu to the top level you need to know what the value of the hook is, and that is returned by the WordPress API call 'add_submenu_page()', and since WordPress is stateless between requests, adding a getter for the hooks for the submenus is awkward and convoulted.
+Only the top level of the menu is defined here because of the way the boilerplate code is structured, and the way WordPress functions.  In order to add a sub-menu to the top level, and have it pre-processed, you need to know what the value of the hook is.  Te hook is returned by the WordPress API call 'add_submenu_page()', and since WordPress is stateless between requests, adding a getter for the hooks for the submenus is awkward and convoluted.
 
-Instead, the submenus are all setup and registered with WordPress within the function that WordPress will call to create the top level.  The function in class-badgedb.php that does this is:
+Instead, the submenus are all setup and registered with WordPress within the function that WordPress will call to create the top level.  This has the advantage of being both easier to do, and easier to understand when modifying a menu.  The function in class-badgedb.php that does this is:
 
 `private function define_admin_hooks() {`   
 `      ...  `   
@@ -31,5 +31,39 @@ If you take a look at that function you will see that the first thing that happe
 
 The pre-processing is how the forms on the individual pages are processed.  They call themselves to process the form input and the pre-processing page decides what needs to be done.
 
-## How the pre-processor works
-TODO
+## How the forms and pre-processors work
+
+As mentioned earlier, each menu page has the interface required to modify one table in the badge database.  What PHP actually gets called can be found by looking at the admin menu definition in class-badgedb-admin.php.  For example, the menu page for the requirements category table is defined like this (this code is in add_admin_menu() function of the admin class):
+
+`//the admin sub menu for editing the requirement catagories.`     
+`$hook = add_submenu_page(`     
+`               'badgedb-plugin-admin-menu',`     
+`               'Edit Requirement Catagories',`     
+`               'Requirement Catagories',`     
+`               'manage_options',`     
+`               'badgedb-plugin-admin-menu-sub-reqcat',`     
+`               array($this, 'badgedb_admin_submenu_reqcat_page'), `     
+`               3);`     
+`add_action('load-' . $hook, array($this, 'badgedb_req_cat_page_submit'));`     
+
+The add_submenu_page() WordPress API call sets up the sub-menu and attaches it to the top-level menu page for our plugin.  The second to last parameter tells WordPress what function to call to show the page.  In this case, the current object (an instance of BadgeDB_Admin) and its function badgedb_admin_submenu_reqcat_page.  That function looks like this:
+
+`	public function badgedb_admin_submenu_reqcat_page() {`     
+`		include( plugin_dir_path(__FILE__) . 'partials/badgedb-requirements-catagories-page.php');`     
+`	}//end function`     
+
+As you can see, all it does is include a PHP script.  That script is a mixture of HTML and PHP that creates the page elements for editing and creating requirement categories.  As required by WordPress the result is a "<div> </div>" tag enclosing the forms and other page elements.
+
+At the top of the generated HTML is some page header information, followed by a form to create a new category, and finally, another PHP include statement to generate the edit/delete forms for all existing requirement categories in tabular form.  The second include is there since the table generation code is really a separate component and it makes the basic menu page code much easier to read.
+
+If you look at the form declaration in `badgedb-plugin/admin/partials/badgedb-requirements-catagories-page.php` you will see that the form action is defined as:
+
+`<form action="<?php menu_page_url('badgedb-plugin-admin-menu-sub-reqcat') ?>" method="post">`   
+
+The function menu_page_url() is a WordPress API call that takes our menu "slug" (another WordPress term - see the code snippet above to see where it came from) and generates a URL that will work with WordPress.  Due to the way WordPress works you cannot directly type a URL here.
+
+Now, after all that where is the code to actually process the form submissions?  Well, that is where the pre-processing action comes in, and this is defined by this line of code from the earlier code snippet:
+
+`add_action('load-' . $hook, array($this, 'badgedb_req_cat_page_submit'));`   
+
+
