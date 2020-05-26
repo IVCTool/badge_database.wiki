@@ -66,4 +66,10 @@ Now, after all that where is the code to actually process the form submissions? 
 
 `add_action('load-' . $hook, array($this, 'badgedb_req_cat_page_submit'));`   
 
+This particular syntax for add_action() is required to set up a pre-processor hook, and can be found in the WordPress developer documentation.  The middle parameter "$hook" comes from the add_submenu_page() call, and the array parameter at the end tells WordPress to once again use the running instance of the admin class and call the badgedb_req_car_page_submit() function.  As for the menu page, this function simply includes a PHP script containing all the logic required to process the forms on the requirement categories menu page.  This code can be found here:
+
+`badgedb-plugin/admin/partials/badgedb-requirements-formproc.php`    
+
+Please take a look at how that page is written to see how it's done.  There is some error checking at the beginning, followed by a separate include for each type of form found on the menu page.  There are three kinds of forms (new, edit, delete) each with a hidden form variable called "whichform" that is used to include the particular form processor needed.
+
 
