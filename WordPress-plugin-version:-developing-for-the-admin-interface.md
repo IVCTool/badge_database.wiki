@@ -16,10 +16,10 @@ Only the top level of the menu is defined here because of the way the boilerplat
 
 Instead, the submenus are all setup and registered with WordPress within the function that WordPress will call to create the top level.  The function in class-badgedb.php that does this is:
 
-`private function define_admin_hooks() {
-`      ...  `  
-`      $this->loader->add_action('admin_menu', $plugin_admin, 'add_admin_menu');`
-'}`
+`private function define_admin_hooks() {`   
+`      ...  `   
+`      $this->loader->add_action('admin_menu', $plugin_admin, 'add_admin_menu');`   
+'}`  
 
 Whats happening here is that WordPress is being told to call the "add_admin_menu" function found in the instance of the admin class of the plugin.  You can find this in:
 
