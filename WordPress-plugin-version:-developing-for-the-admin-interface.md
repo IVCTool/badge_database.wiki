@@ -74,4 +74,16 @@ This particular syntax for add_action() is required to set up a pre-processor ho
 
 Please take a look at how that page is written to see how it's done.  There is some error checking at the beginning, followed by a separate include for each type of form found on the menu page.  There are three kinds of forms (new, edit, delete) each with a hidden form variable called "whichform" that is used to include the particular form processor needed.
 
+## How to add a new sub-menu page to the badgedb menu
 
+Adding a new page is how you can add documentation or functionality to the admin side.  To do this:
+
+1. Create a new php script in badgedb-plugin/admin/partials that will be displayed as your menu page.  Look at the existing scripts ending in 'page.php' for examples of how this should be done.
+2. Create a new function in badgedb-plugin/admin/class-badgedb-admin.php to display the page.  This function should basically just include the script you created in step 1.
+3. Modify the add_admin_menu() function of badgedb-plugin/admin/class-badgedb-admin.php to add the item to the WordPress menu.  Follow the examples that already exist and use your new function from step 2 in the second last argument to the add_submenu_page() call.
+
+If the new page doesn't contain any forms or other elements that might require pre-processing you're done.  Otherwise continue:
+
+4. Create a new PHP script in badgedb-plugin/admin/partials that will handle pre-processing of the new sub-menu page.  use the pages that end in "proc.php" as examples.
+5. Make a new function in badgedb-plugin/admin/class-badgedb-admin.php to do the pre-processing. This function should basically just include the script you created in step 4.
+6. Go back to add_admin_menu() and under where you added your new menu page, call add_action() to let WordPress know this pre-processor should be called before displaying the page.  Look at the existing sub-menu page definitions there to see how it's done.
