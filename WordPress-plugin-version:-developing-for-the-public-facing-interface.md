@@ -27,7 +27,7 @@ The above code defines a short code called "badgedbpi" that accepts a single arg
 
 `badgedb-plugin/public/class-badgedb-public.php`
 
-This function deals with the attributes in the short code and then assembles the HTML / PHP code that will appear in the short code's place.  If the code is used correctly this will be the code found in this location:
+This function deals with the attributes in the short code and then assembles the HTML / PHP code that will appear in the short code's place.  If the short code is used correctly the code found in this location will create the display (errors will prevent this file from being included):
 
 `badgedb-plugin/public/partials/badgedb-public-display.php`
 
