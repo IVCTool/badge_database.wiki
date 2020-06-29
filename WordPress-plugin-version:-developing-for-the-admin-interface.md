@@ -54,7 +54,7 @@ The add_submenu_page() WordPress API call sets up the sub-menu and attaches it t
 `		include( plugin_dir_path(__FILE__) . 'partials/badgedb-requirements-catagories-page.php');`     
 `	}//end function`     
 
-As you can see, all it does is include a PHP script.  That script is a mixture of HTML and PHP that creates the page elements for editing and creating requirement categories.  As required by WordPress the result is a <div> tag enclosing the forms and other page elements.
+As you can see, all it does is include a PHP script.  That script is a mixture of HTML and PHP that creates the page elements for editing and creating requirement categories.  As required by WordPress the result is a `<div>` tag enclosing the forms and other page elements.
 
 At the top of the generated HTML is some page header information, followed by a form to create a new category, and finally, another PHP include statement to generate the edit/delete forms for all existing requirement categories in tabular form.  The second include is there since the table generation code is really a separate component and it makes the basic menu page code much easier to read.
 
