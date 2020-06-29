@@ -64,6 +64,8 @@ If you look at the form declaration in `badgedb-plugin/admin/partials/badgedb-re
 
 The function menu_page_url() is a WordPress API call that takes our menu "slug" (another WordPress term - see the code snippet above to see where it came from) and generates a URL that will work with WordPress.  Due to the way WordPress works you cannot directly type a URL here.
 
+**_NOTE:_** _if files will be uploaded from the form you must include `enctype="multipart/form-data"` to the opening `<form ...>` tag._
+
 Now, after all that where is the code to actually process the form submissions?  Well, that is where the pre-processing action comes in, and this is defined by this line of code from the earlier code snippet:
 
 `add_action('load-' . $hook, array($this, 'badgedb_req_cat_page_submit'));`   
