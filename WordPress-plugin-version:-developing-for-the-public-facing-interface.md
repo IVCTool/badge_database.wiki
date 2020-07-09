@@ -10,6 +10,8 @@ The public interface to the database makes use of the WordPress "short code" fea
 
 This public interface is greatly simplified from the original badge database.  The idea is to make it simple to see all the badges and get IVCT configuration files for them.  Most of the details that were explicitly shown to the public are now hidden.  There is no search functionality on the public interface at this time as the number of badges is very small and we can easily display them all at once.  If a search function becomes necessary in the future it can be added by modifying the public-facing code.
 
+**NOTE:** it is no longer possible to edit the information in the database without having a WordPress account on the system.  The public interface is read-only!
+
 ## Where the shortcode is implemented
 
 WordPress uses hooks to connect plugins to the core of WordPress.  The short code is registered with WordPress in the main plugin class:
