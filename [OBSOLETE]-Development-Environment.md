@@ -1,3 +1,5 @@
+This version of the Badge Database is no longer maintained and this information is obsolete.
+
 # PHP Development Environment
 The PHP code has been developed using Adobe Dreamweaver CS6.  Some built-in Dreamweaver functions have been used, but much of the code was written by hand.  Care should be exercised when editing the pages to avoid modifying the code elements inserted by Dreamweaver.
 
