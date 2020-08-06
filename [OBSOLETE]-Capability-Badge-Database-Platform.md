@@ -1,3 +1,4 @@
+This version of the Badge Database is no longer maintained and this information is obsolete.
 # Platform
 The system was designed to run on a simple LAMP stack (Linux, Apache, MySQL, PHP) and was originally implemented on a VMWare virtual machine downloaded from TurnKeyLinux.org.
 
