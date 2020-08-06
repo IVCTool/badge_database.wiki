@@ -1,3 +1,5 @@
+This version of the Badge Database is no longer maintained and this information is obsolete.
+
 # Deployment
 Deployment requires that a MySQL database and web server are set up and available (see [the platform documentation for versions](https://github.com/MSG134/badge_database/wiki/Capability-Badge-Database-Platform) ).
 
