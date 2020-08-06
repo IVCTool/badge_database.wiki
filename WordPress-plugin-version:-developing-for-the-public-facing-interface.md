@@ -22,7 +22,7 @@ All public hooks (including the short code) are defined in:
 
 `private function define_public_hooks() {`  
 `     ...`  
-`     $this->loader->add_shortcode( "badgedbpi", $plugin_public, "badgedb_public_entrypoint", $priority = 10, $accepted_args = 1 );`  
+`     $this->loader->add_shortcode( "badgedbpi", $plugin_public, "badgedb_public_entrypoint", $priority = 10, $accepted_args = 2 );`  
 `}`  
 
 The above code defines a short code called "badgedbpi" that accepts a single argument.  The function to process the short code is found in the `badgedb_public_entrypoint` function of the public class for the plugin.  In this plugin the public class is found here:
