@@ -3,7 +3,7 @@ These are the primary uses for the Capability Badge Database.  They are presente
 # Use Case 1 - Documentation of interoperability requirements and capability badges (implemented)
 This is the fundamental function of the database.  The idea is to document interoperability requirements and create badges that group together a set of requirements.
 
-# Use Case 2 - Discovery (under revision)
+# Use Case 2 - Discovery (Implemented)
 This use case is to allow potential users of NATO Certification to discover what Capability Badges are available, and how compliance will be tested.  The "how" comes from reading the Abstract Test Case documents that describe the required function for their associated Executable Test Cases.
 
 # Use Case 3 - Badge Version Management (not implemented)
